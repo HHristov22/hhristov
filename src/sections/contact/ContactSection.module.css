@@ -1,0 +1,37 @@
+.section { min-width: 0; }
+.section :global(.contact-us-section .section-title) {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.section :global(.contact-us-section .title-underline) {
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-accent);
+  margin: 0 auto;
+  margin-bottom: 30px;
+}
+
+.section :global(.contact-us-section .title-underline) {
+  height: 3px;
+}
+
+.section :global(.contact-us-section) {
+  margin-top: 70px;
+  padding: 10px;
+}
+
+.section :global(.contact-us-section article) {
+  padding: 10px;
+  width: 70%;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 500px) {
+.section :global(.contact-us-section article) {
+    width: 95%;
+  }
+}

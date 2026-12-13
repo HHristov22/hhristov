@@ -1,6 +1,4 @@
-html {
-    scroll-behavior: smooth;
-}
+
 
 .header {
     border-bottom: 1px solid;
@@ -48,7 +46,7 @@ html {
 
 .menu a {
     padding: 5px 10px;
-    border-radius: 5px;
+    border-radius: var(--radius);
     text-decoration: none;
     color: #fff;
 }
@@ -58,12 +56,11 @@ html {
     background-color: rgb(122, 121, 121, 0.4);
 }
 
-#dropdown-menu {
+.toggle {
     display: none;
 }
 
-.mobile-menu {
-    display: none;
+.mobileMenu {
 }
 
 @media (max-width: 625px) {
@@ -71,25 +68,24 @@ html {
         display: none;
     }
 
-    .menu-container {
+    .menuContainer {
         align-self: center;
         position: relative;
     }
 
-    #dropdown-menu {
+    .toggle {
         display: block;
         cursor: pointer;
     }
 
-    .mobile-menu {
-        display: none;
+    .mobileMenu {
         position: absolute;
         right: 0;
         background-color: rgb(122, 121, 121);
         text-align: center;
     }
 
-    .mobile-menu a {
+    .mobileMenu a {
         display: inline-block;
         padding: 10px;
         color: white;
@@ -97,7 +93,10 @@ html {
         text-decoration: none;
     }
 
-    .mobile-menu a:hover {
+    .mobileMenu a:hover {
         background-color: darkgray;
     }
 }
+.toggle { background: none; border: 0; color: inherit; font-size: inherit; }
+.mobileMenu[hidden] { display: none; }
+@media (min-width: 626px) { .mobileMenu { display: none; } }
