@@ -1,37 +1,8 @@
-.section { min-width: 0; }
-.section :global(.contact-us-section .section-title) {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.section :global(.contact-us-section .title-underline) {
-  width: 60px;
-  height: 3px;
-  background-color: var(--color-accent);
-  margin: 0 auto;
-  margin-bottom: 30px;
-}
-
-.section :global(.contact-us-section .title-underline) {
-  height: 3px;
-}
-
-.section :global(.contact-us-section) {
-  margin-top: 70px;
-  padding: 10px;
-}
-
-.section :global(.contact-us-section article) {
-  padding: 10px;
-  width: 70%;
-  margin: 0 auto;
-  background-color: var(--color-surface);
-  border-radius: var(--radius);
-}
-
-@media (max-width: 500px) {
-.section :global(.contact-us-section article) {
-    width: 95%;
-  }
-}
+.section { padding: 88px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.label { font: 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--color-accent); margin-bottom: 28px; }
+.section h2 { font-size: clamp(44px, 5vw, 64px); letter-spacing: -.055em; font-weight: 500; line-height: 1.1; margin-bottom: 24px; }
+.section h2 span { color: var(--color-muted); }
+.description { color: var(--color-muted); font-size: 15px; line-height: 1.8; }
+.socials { display: flex; gap: 24px; margin-top: 32px; font-size: 13px; }
+.socials a:hover { color: var(--color-accent); }
+@media (max-width: 750px) { .section { grid-template-columns: 1fr; gap: 40px; padding: 56px 0; } }

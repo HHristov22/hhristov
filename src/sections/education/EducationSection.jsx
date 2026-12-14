@@ -1,8 +1,6 @@
 import { certificates } from "../../content/certificates";
+import SectionHeading from "../../shared/ui/SectionHeading";
 import styles from "./EducationSection.module.css";
 export default function EducationSection() {
-  return <div className={styles.section}><section className="education-section" aria-labelledby="education-title">
-    <article>{certificates.map((certificate) => <div key={certificate.id}><a href={certificate.url} target="_blank" rel="noopener noreferrer"><img src={certificate.image} alt={certificate.title} loading="lazy" /></a></div>)}</article>
-    <article><h2 id="education-title">Competitions &amp; Certificates</h2><p>Find all certifications on my LinkedIn.</p></article>
-  </section></div>;
+  return <section className={styles.section} aria-label="Education and certificates"><p className={styles.label}>03 / Always learning</p><SectionHeading>Learning, put into practice.</SectionHeading><div className={styles.grid}>{certificates.map((certificate) => <a className={styles.certificate} key={certificate.id} href={certificate.url} target="_blank" rel="noopener noreferrer"><div><img src={certificate.image} alt={certificate.title} loading="lazy" /></div><h3>{certificate.title} <span aria-hidden="true">↗</span></h3><p>View credential</p></a>)}</div></section>;
 }

@@ -1,9 +1,11 @@
 :root {
-  --color-background: #0c0920;
-  --color-surface: #1a1d35;
-  --color-text: #fff;
-  --color-accent: #6370e2;
-  --space-lg: 20px;
-  --radius: 5px;
-  --page-width: 1000px;
+  --color-background: #111214;
+  --color-surface: #1a1b1f;
+  --color-text: #f3f1ed;
+  --color-muted: #a4a4ae;
+  --color-accent: #b6a0ff;
+  --color-border: #303137;
+  --space-lg: 24px;
+  --radius: 12px;
+  --page-width: 1160px;
 }

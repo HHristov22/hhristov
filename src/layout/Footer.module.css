@@ -1,8 +1,2 @@
-.footer {
-    margin: 15px 0px;
-    padding: 5px;
-}
-
-.footer p {
-    text-align: center;
-}
+.footer { border-top: 1px solid var(--color-border); padding: 28px 0; display: flex; justify-content: space-between; gap: 16px; color: var(--color-muted); font: 11px "IBM Plex Mono", monospace; }
+.footer a:hover { color: var(--color-text); }
