@@ -3,6 +3,13 @@
 .section h2 { font-size: clamp(44px, 5vw, 64px); letter-spacing: -.055em; font-weight: 500; line-height: 1.1; margin-bottom: 24px; }
 .section h2 span { color: var(--color-muted); }
 .description { color: var(--color-muted); font-size: 15px; line-height: 1.8; }
-.socials { display: flex; gap: 24px; margin-top: 32px; font-size: 13px; }
-.socials a:hover { color: var(--color-accent); }
+ .socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.socials a { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-surface); transition: border-color .2s ease, background-color .2s ease; }
+.socials a:hover { border-color: var(--color-accent); background: rgba(182,160,255,.07); }
+.socials i { color: var(--color-accent); font-size: 22px; }
+.socialText { display: flex; flex-direction: column; gap: 5px; }
+.socialText strong { font-size: 13px; font-weight: 500; }
+.socialText > span { font-size: 9px; color: var(--color-muted); }
+.socialArrow { margin-left: auto; color: var(--color-accent); }
+@media (max-width: 400px) { .socials { grid-template-columns: 1fr; } }
 @media (max-width: 750px) { .section { grid-template-columns: 1fr; gap: 40px; padding: 56px 0; } }

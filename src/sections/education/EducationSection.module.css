@@ -1,10 +1,29 @@
 .section { padding: 80px 0; border-bottom: 1px solid var(--color-border); }
 .label { font: 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--color-accent); margin-bottom: 20px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.certificate > div { background: var(--color-surface); border-radius: 8px; height: 180px; padding: 20px; border: 1px solid var(--color-border); }
-.certificate img { width: 100%; height: 100%; object-fit: contain; }
-.certificate h3 { font-size: 15px; font-weight: 500; line-height: 1.6; margin: 18px 0 8px; }
-.certificate h3 span { color: var(--color-accent); }
-.certificate p { color: var(--color-muted); font-size: 12px; }
-.certificate:hover h3 { color: var(--color-accent); }
-@media (max-width: 650px) { .grid { grid-template-columns: 1fr; } .section { padding: 56px 0; } }
+.preview { position: relative; display: block; width: 100%; background: transparent; height: 200px; padding: 0; border: 0; cursor: zoom-in; }
+.preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; }
+.preview:hover img { transform: scale(1.035); }
+.zoom { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: transparent; color: var(--color-accent); font-size: 23px; }
+.certificate h3 { font-size: 15px; font-weight: 500; line-height: 1.6; margin: 18px 0 12px; }
+.credential { display: inline-flex; align-items: center; gap: 18px; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 6px; font-size: 11px; color: var(--color-text); transition: border-color .2s ease, background-color .2s ease; }
+.credential > span { color: var(--color-accent); }
+.credential:hover { border-color: var(--color-accent); background: rgba(182,160,255,.07); }
+.dialog { color: var(--color-text); }
+.dialogHeader { display: flex; justify-content: flex-end; padding: 4px 12px; }
+.dialogHeader h3 { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500; }
+.close { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-text); background: rgba(17,18,20,.75); font-size: 25px; cursor: pointer; }
+.close:hover { background: rgba(182,160,255,.1); }
+.fullImage { display: flex; justify-content: center; padding: 8px 24px 20px; min-height: 0; }
+.fullImage img { width: auto; max-width: 100%; max-height: 60vh; max-height: 60dvh; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+.dialogCaption { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 8px 24px 24px; }
+.dialogCaption h3 { margin: 0; font-size: clamp(18px, 3vw, 25px); line-height: 1.4; font-weight: 500; }
+.previewLabel { color: var(--color-muted); font: 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.titleButton { border: 0; background: none; padding: 0; color: inherit; text-align: left; cursor: zoom-in; font: inherit; }
+.titleButton:hover { color: var(--color-accent); }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 650px) { .grid { grid-template-columns: 1fr; } .section { padding: 56px 0; } .fullImage { padding: 12px; } .dialogHeader, .dialogCaption { padding: 12px; } }
+
+.dialogCaption h3 { text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.dialogCaption .credential { background: rgba(17,18,20,.85); border-color: rgba(182,160,255,.4); }
+.dialogCaption .credential:hover { background: #24202f; }
