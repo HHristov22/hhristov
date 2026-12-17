@@ -1,0 +1,23 @@
+.page { padding: 48px 0 80px; }
+.back { color: var(--color-accent); font-size: 14px; }
+.category { color: var(--color-accent); font: 12px/1.8 "IBM Plex Mono", monospace; margin: 40px 0 18px; }
+.page h1 { font-size: clamp(36px, 7vw, 72px); letter-spacing: -.05em; font-weight: 500; margin-bottom: 20px; }
+.headline { font-size: clamp(20px, 3vw, 30px); color: var(--color-muted); line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+.links a { padding: 12px 18px; border: 1px solid var(--color-accent); border-radius: 6px; font-size: 14px; }
+.links a:hover { background: rgba(182,160,255,.1); }
+.cover { width: 100%; max-height: 620px; object-fit: contain; border-radius: 12px; background: var(--color-surface); }
+.page h2 { font-size: clamp(25px, 4vw, 36px); font-weight: 500; letter-spacing: -.03em; }
+.overview { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding: 48px 0; border-bottom: 1px solid var(--color-border); }
+.overview p, .workflow p { font-size: 16px; line-height: 1.9; color: var(--color-muted); }
+.workflow ol { list-style: none; padding: 0; max-width: 850px; }
+.workflow li { display: flex; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--color-border); }
+.number { font: 13px "IBM Plex Mono", monospace; color: var(--color-accent); padding-top: 5px; }
+.workflow h3 { font-size: 21px; font-weight: 500; margin-bottom: 10px; }
+.workflow li p { margin: 0; }
+.stack { padding: 36px 0; }
+.stack ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 10px; }
+.stack li { border: 1px solid var(--color-border); padding: 9px 13px; border-radius: 5px; font: 12px "IBM Plex Mono", monospace; }
+.note { color: var(--color-muted); font-size: 13px; margin-bottom: 36px; }
+.note a { color: var(--color-accent); }
+@media (max-width: 600px) { .overview { grid-template-columns: 1fr; gap: 8px; } .page { padding-top: 32px; } }
