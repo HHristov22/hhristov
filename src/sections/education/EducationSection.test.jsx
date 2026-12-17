@@ -9,7 +9,7 @@ it("opens a certificate preview, keeps its credential link and closes with Escap
   trigger.focus();
   fireEvent.click(trigger);
   const dialog = screen.getByRole("dialog", { name: "JavaScript certificate" });
-  expect(dialog.querySelector("img").getAttribute("src")).toBe("/images/certificate_udemy_js_image.jpg");
+  expect(dialog.querySelector("img").getAttribute("src")).toBe("/images/certificate_udemy_js_image.webp");
   expect(screen.getByRole("link", { name: /Open credential/ }).getAttribute("href")).toContain("udemy.com/certificate/");
   fireEvent.keyDown(dialog, { key: "Escape", code: "Escape" });
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

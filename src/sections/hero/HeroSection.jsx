@@ -15,15 +15,15 @@ export default function HeroSection() {
         </div>
         <div className={styles.session}>
           <div className={styles.sessionInfo}><span className={styles.sessionName}>✦ hristo / portfolio</span><span>~/projects</span></div>
-          <p className={styles.request}><span aria-hidden="true">›</span> Introduce yourself and what you build.</p>
+          <p className={styles.request}><span aria-hidden="true">›</span> Show me what you build and what drives you.</p>
           <div className={styles.response}>
             <p className={styles.name}>Hello, I’m {profile.name}.</p>
-            <h1 id="intro-title">Curiosity meets code.<br /><span>Ideas become projects.</span></h1>
+            <h1 id="intro-title">AI & software development.<br /><span>From idea to implementation.</span></h1>
             <p className={styles.description}>I build AI-powered applications, computer vision solutions, and modern web experiences. I turn complex problems into practical software.</p>
-            <div className={styles.focus}><span>focus</span> AI Agents · Machine Learning · Computer Vision · Web Development</div>
+            <div className={styles.focus}><span>focus</span> AI Agents & Automation · Applied Machine Learning · Computer Vision · Modern Web</div>
             <div className={styles.focus}>
-              <span>learning</span>
-              <span className={styles.learningText}>Reinforcing my skills, every day<span className={styles.learningDots} aria-hidden="true"><i /><i /><i /></span></span>
+              <span>growth</span>
+              <span className={styles.learningText}>Learning, building, and improving with every iteration<span className={styles.learningDots} aria-hidden="true"><i /><i /><i /></span></span>
             </div>
           </div>
           <AnimatedTechStack />

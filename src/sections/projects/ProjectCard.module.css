@@ -34,3 +34,8 @@
   .featured .image img { object-fit: contain; }
   .featured .image:hover img { transform: none; }
 }
+
+.period { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--color-accent); font: 11px "IBM Plex Mono", monospace; letter-spacing: .04em; }
+.period > span { color: var(--color-muted); }
+
+.period .periodLabel { color: var(--color-accent); }

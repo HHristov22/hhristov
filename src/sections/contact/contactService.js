@@ -1,8 +1,16 @@
-import emailjs from "@emailjs/browser";
 export async function sendContactMessage({ name, email, message }) {
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  if (!serviceId || !templateId || !publicKey) throw new Error("Contact service is not configured. Please use LinkedIn to get in touch.");
-  await emailjs.send(serviceId, templateId, { from_name: name, user_name: name, user_email: email, message }, publicKey);
+  let response;
+  try {
+    response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ from_name: name, user_email: email, message }),
+    });
+  } catch {
+    throw new Error("Could not reach the contact service. Check your connection and try again.");
+  }
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.success !== true) {
+    throw new Error(result?.error || "Unable to send your message. Please try again or use LinkedIn.");
+  }
 }
