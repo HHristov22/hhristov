@@ -25,7 +25,7 @@
 .actions a { padding: 16px 0; }
 .actions .primary { background: var(--color-accent); color: #191322; border-radius: 6px; padding: 16px 22px; }
 .actions span { margin-left: 14px; }
-.actions .download { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 20px; border: 1px solid var(--color-accent); border-radius: 6px; color: var(--color-text); transition: background-color .2s ease; }
+.actions .download { background: transparent; cursor: pointer; font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 20px; border: 1px solid var(--color-accent); border-radius: 6px; color: var(--color-text); transition: background-color .2s ease; }
 .actions .download:hover { background: rgba(182,160,255,.1); opacity: 1; }
 .actions .fileType { margin: 0; color: var(--color-accent); font: 9px "IBM Plex Mono", monospace; letter-spacing: .04em; }
 .download:hover, .actions a:hover { opacity: .8; }
@@ -56,3 +56,28 @@
   .actions .primary, .actions .download { width: 100%; text-align: center; }
   .actions > a:last-child { padding: 10px 0; }
 }
+
+.cvTerminal { font: 12px/1.7 "IBM Plex Mono", monospace; }
+.cvTerminalHeader { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+.cvTerminalHeader > span:first-child { color: var(--color-accent); font-size: 24px; }
+.cvTerminalHeader h2 { font: inherit; font-weight: 500; margin: 0; }
+.cvTerminalHeader > span:last-child { margin-left: auto; font-size: 10px; color: var(--color-muted); }
+.cvCommand { display: flex; gap: 10px; margin: 18px 0; font-size: 11px; overflow-wrap: anywhere; }
+.cvCommand > span { color: var(--color-muted); }
+.cvLoader { display: flex; align-items: center; gap: 10px; color: var(--color-accent); }
+.cvSpinner { display: inline-flex; gap: 3px; align-items: center; }
+.cvSpinner i { width: 4px; height: 4px; border-radius: 50%; background: var(--color-accent); animation: cvPulse 1.2s ease-in-out infinite; }
+.cvSpinner i:nth-child(2) { animation-delay: .15s; }
+.cvSpinner i:nth-child(3) { animation-delay: .3s; }
+.cvLoadingMessages { position: relative; flex: 1; min-height: 36px; display: flex; align-items: center; font-size: 11px; }
+.cvLoadingMessages > span { position: absolute; left: 0; right: 0; opacity: 0; animation: cvMessage 9s infinite; }
+.cvLoadingMessages > span:nth-child(2) { animation-delay: 3s; }
+.cvLoadingMessages > span:nth-child(3) { animation-delay: 6s; }
+.cvNotice { color: var(--color-muted); font-size: 11px; margin: 12px 0 18px; }
+.cvActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--color-border); font-size: 11px; }
+.cvActions a { color: var(--color-accent); }
+.cvActions button { border: 0; padding: 6px 0; background: none; color: var(--color-muted); font: inherit; cursor: pointer; }
+.cvActions button:hover { color: var(--color-text); }
+@keyframes cvPulse { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@keyframes cvMessage { 0%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cvSpinner i, .cvLoadingMessages > span { animation: none; } .cvLoadingMessages > span { display: none; } .cvLoadingMessages > span:last-child { display: block; opacity: 1; } }
