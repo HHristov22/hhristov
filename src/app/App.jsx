@@ -20,7 +20,7 @@ export default function App() {
   const detailRoute = hash.startsWith("#/projects/");
   const project = projects.find(item => hash === `#/projects/${item.id}`);
   useEffect(() => {
-    document.title = project ? `${project.name} | Hristo Hristov` : "Hristo Hristov | AI & Software Development";
+    document.title = project ? `${project.name} | Hristo Hristov` : "Hristo Hristov";
     if (detailRoute || !hash) window.scrollTo(0, 0);
     else requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
   }, [hash, project, detailRoute]);
